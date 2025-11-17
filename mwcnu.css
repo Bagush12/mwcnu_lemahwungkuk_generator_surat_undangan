@@ -1,0 +1,398 @@
+/* ============================================
+   RESET & BASE STYLES
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(to bottom right, #f0fdf4, #d1fae5);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+}
+
+/* ============================================
+   CONTAINER
+   ============================================ */
+.container {
+    max-width: 48rem;
+    margin: 0 auto;
+}
+
+/* ============================================
+   HEADER CARD
+   ============================================ */
+.header-card {
+    background: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.icon-file {
+    color: #16a34a;
+    flex-shrink: 0;
+}
+
+.header-content h1 {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 0.25rem;
+}
+
+.subtitle {
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+/* ============================================
+   FORM CARD
+   ============================================ */
+.form-card {
+    background: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+}
+
+.form-card h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 1.5rem;
+}
+
+/* ============================================
+   FORM ELEMENTS
+   ============================================ */
+.form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 0.5rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.5rem 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    transition: all 0.2s;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #16a34a;
+    ring: 2px;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
+}
+
+.form-group textarea {
+    resize: none;
+    font-family: inherit;
+}
+
+.helper-text {
+    font-size: 0.75rem;
+    color: #6b7280;
+    margin-top: 0.25rem;
+}
+
+/* ============================================
+   BUTTON
+   ============================================ */
+.btn-generate {
+    width: 100%;
+    padding: 0.75rem 1.5rem;
+    background: #16a34a;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.2s;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.btn-generate:hover:not(:disabled) {
+    background: #15803d;
+    transform: scale(0.98);
+}
+
+.btn-generate:disabled {
+    background: #d1d5db;
+    cursor: not-allowed;
+}
+
+.btn-generate svg {
+    flex-shrink: 0;
+}
+
+/* ============================================
+   WARNING MESSAGE
+   ============================================ */
+.warning-message {
+    text-align: center;
+    font-size: 0.875rem;
+    color: #d97706;
+    margin-top: 1rem;
+}
+
+.warning-message.hidden {
+    display: none;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN - TABLET
+   ============================================ */
+@media (min-width: 768px) {
+    body {
+        padding: 2rem;
+    }
+    
+    .form-card {
+        padding: 2.5rem;
+    }
+    
+    .header-content h1 {
+        font-size: 2rem;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+}
+
+/* ============================================
+   PDF PRINT STYLES
+   ============================================ */
+@page {
+    size: A4;
+    margin: 2cm;
+}
+
+@media print {
+    body {
+        margin: 0;
+        padding: 20px;
+    }
+    
+    .print-button {
+        display: none;
+    }
+    
+    .pdf-header {
+        page-break-inside: avoid;
+    }
+    
+    /* Hide headers and footers in print */
+    @page {
+        margin: 1.5cm;
+    }
+}
+
+/* ============================================
+   PDF DOCUMENT STYLES
+   ============================================ */
+.pdf-document {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 12pt;
+    line-height: 1.5;
+    color: #000;
+    margin: 0;
+    padding: 20px;
+    width: 210mm;
+    min-height: 297mm;
+}
+
+.print-button {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 12px 24px;
+    background: #16a34a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+.print-button:hover {
+    background: #15803d;
+}
+
+.kop-surat {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.divider {
+    border-bottom: 3px solid #000;
+    margin-bottom: 20px;
+}
+
+.pdf-document table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+.pdf-document td {
+    padding: 5px;
+    vertical-align: top;
+}
+
+.label-col {
+    width: 120px;
+}
+
+.separator-col {
+    width: 20px;
+}
+
+.kepada {
+    margin: 20px 0;
+}
+
+.kepada-list {
+    margin-left: 0;
+    padding-left: 20px;
+}
+
+.content {
+    text-align: justify;
+    margin: 20px 0;
+}
+
+.detail-acara {
+    margin: 20px 0;
+}
+
+.penutup {
+    margin: 20px 0;
+    text-align: justify;
+}
+
+.ttd-section {
+    margin-top: 50px;
+    text-align: right;
+    padding-right: 60px;
+}
+
+.ttd-container {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 40px;
+}
+
+.ttd-box {
+    text-align: center;
+}
+
+.ttd-jabatan {
+    margin-bottom: 100px;
+}
+
+.ttd-nama {
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+/* PDF Header with Logo */
+.pdf-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+    border-bottom: 3px solid #000;
+    padding-bottom: 5px;
+    gap: 10px;
+}
+
+.pdf-header-logo {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.pdf-header-text {
+    flex: 1;
+    text-align: center;
+}
+
+.pdf-header-text h1 {
+    font-size: 11pt;
+
+    margin: 0;
+    line-height: 1.1;
+}
+
+.pdf-header-text .address {
+    font-size: 8pt;
+    font-style: italic;
+    margin-top: 3px;
+}
+
+/* Signature Images */
+.ttd-image {
+    max-width: 100px;
+    max-height: 50px;
+    margin: 20px auto;
+    display: block;
+}
+
+.cap-image {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.65;
+    object-fit: contain;
+}

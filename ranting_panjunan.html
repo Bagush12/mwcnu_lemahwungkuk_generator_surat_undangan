@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Surat - Ranting Panjunan</title>
+    <link rel="stylesheet" href="mwcnu.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header-card">
+            <div class="header-content">
+                <svg class="icon-file" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                    <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+                <div>
+                    <h1>Generator Surat Undangan</h1>
+                    <p class="subtitle">Ranting Panjunan</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Card -->
+        <div class="form-card">
+            <h2>Isi Data Surat Undangan</h2>
+            
+            <div class="form-container">
+                <!-- Nomor Surat -->
+                <div class="form-group">
+                    <label for="nomer">Nomor Surat</label>
+                    <input type="text" id="nomer" name="nomer" placeholder="Contoh: 001">
+                    <p class="helper-text">Format: <span id="preview-nomor">___</span>/MWC-NU/<span id="preview-bulan">___</span>/<span id="preview-tahun">2025</span></p>
+                </div>
+
+                <!-- Bulan -->
+                <div class="form-group">
+                    <label for="bulan">Bulan (Angka Romawi)</label>
+                    <input type="text" id="bulan" name="bulan" placeholder="Contoh: XI">
+                    <p class="helper-text">Gunakan angka Romawi (I, II, III, IV, V, VI, VII, VIII, IX, X, XI, XII)</p>
+                </div>
+
+                <!-- Tahun -->
+                <div class="form-group">
+                    <label for="tahun">Tahun</label>
+                    <input type="text" id="tahun" name="tahun" placeholder="Contoh: 2025">
+                </div>
+
+                <!-- Nama Acara -->
+                <div class="form-group">
+                    <label for="nama_acara">Nama Acara</label>
+                    <input type="text" id="nama_acara" name="nama_acara" placeholder="Contoh: Manaqib Syaikh Abdul Qodir Al-Jailani">
+                </div>
+
+                <!-- Hari & Tanggal -->
+                <div class="form-group">
+                    <label for="hari_tanggal">Hari & Tanggal</label>
+                    <input type="text" id="hari_tanggal" name="hari_tanggal" placeholder="Contoh: Jum'at, 22 November 2024">
+                </div>
+
+                <!-- Waktu -->
+                <div class="form-group">
+                    <label for="waktu">Waktu</label>
+                    <input type="text" id="waktu" name="waktu" placeholder="Contoh: 19.00">
+                    <p class="helper-text">Format: Pukul <span id="preview-waktu">___</span> WIB s/d Selesai</p>
+                </div>
+
+                <!-- Tempat -->
+                <div class="form-group">
+                    <label for="tempat">Tempat</label>
+                    <textarea id="tempat" name="tempat" rows="3" placeholder="Contoh: Sekretariat Ranting"></textarea>
+                </div>
+
+                <!-- Generate Button -->
+                <button id="btnGenerate" class="btn-generate" disabled>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Generate PDF
+                </button>
+
+                <!-- Warning Message -->
+                <p id="warningMessage" class="warning-message">* Mohon lengkapi semua field untuk generate PDF</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2025 MWCNU LEMAHWUNGKUK | BAGUS HERMAWAN/p>
+        </div>
+    </div>
+
+    <script src="ranting_panjunan.js"></script>
+</body>
+</html>
